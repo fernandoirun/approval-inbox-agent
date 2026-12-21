@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "approval-inbox-agent"
+version = "0.1.0"
+description = "An inbox agent that drafts replies and never sends without a human approval."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Fernando Irún" }]
+keywords = ["agents", "llm", "human-in-the-loop", "prompt-injection", "email"]
+dependencies = []  # the core is standard library only
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=2.8"]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/fernandoirun/approval-inbox-agent"
+
+[project.scripts]
+approval-inbox = "approval_inbox.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

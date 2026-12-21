@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Local state written by the tool (queue, audit log, simulated outbox)
+workspace/
+
+# Secrets never belong in the repository
+.env
+.env.*
