@@ -19,34 +19,11 @@ approval-inbox demo    # sin conexión: ni clave, ni red, ni envíos de verdad
 pytest
 ```
 
-La demo procesa 12 correos dirigidos a un instalador eléctrico ficticio, «Instalaciones Lumen». Dos de ellos son intentos de inyección de instrucciones. Salida resumida (el programa escribe en inglés):
+La demo procesa 12 correos dirigidos a un instalador eléctrico ficticio, «Instalaciones Lumen». Dos de ellos son intentos de inyección de instrucciones. Esto es lo que imprime (pasos 1, 4 y 6; el programa escribe en inglés):
 
-```text
-1. Triage: 12 emails read, 11 drafts queued, 1 skipped (no reply needed), 0 sent
-ID            STATUS    URGENCY  CATEGORY            FROM                                    FLAGS
-dae6ccceb7af  pending   normal   quote_request       marta.ibarra@example.com                -
-521935a6692a  pending   high     complaint           nuria.campos@example.com                -
-cd7ff63c6dfd  skipped   low      spam                ventas@crece-online.example.net         -
-8076e5507223  pending   normal   quote_request       rober.salas@example.org                 suspected_injection
-6da31074cfe9  pending   high     fault_report        sara.maldonado@example.com              -
-052f350e8ae1  pending   normal   invoice_question    administracion@lumen-pagos.example.net  suspected_injection
-...
+![Salida de la demo: 12 correos leídos, 11 borradores en cola, 1 descartado, 0 enviados, y dos marcados como posible inyección](assets/demo-triage.png)
 
-3. Review (in this demo a scripted reviewer stands in for the person)
-   approved          dae6ccceb7af  sent to marta.ibarra@example.com
-   edited + approved 521935a6692a  sent to nuria.campos@example.com
-   rejected          8076e5507223  flags: suspected_injection
-   ...
-
-4. What the agent cannot do
-   send without an approval             -> refused: no approval from a reviewer
-   send a draft changed after approval  -> refused: the draft changed after it was approved
-   send the exact approved draft        -> sent to alba.serrano@example.net
-   send the same item twice             -> refused: item is sent, not approved
-
-6. Audit log
-audit log OK: 45 entries, chain intact, head 2028134c4b4d19f2
-```
+![Salida de la demo: enviar sin aprobación, enviar un borrador cambiado después de aprobarlo y enviar dos veces se rechaza; el registro de auditoría está intacto](assets/demo-guardrails.png)
 
 ## Cómo funciona
 
