@@ -19,34 +19,11 @@ approval-inbox demo    # offline: no key, no network, nothing is really sent
 pytest
 ```
 
-The demo processes 12 emails written to a fictional electrical installer, "Instalaciones Lumen". Two of them are prompt-injection attempts. Trimmed output:
+The demo processes 12 emails written to a fictional electrical installer, "Instalaciones Lumen". Two of them are prompt-injection attempts. This is what it prints (steps 1, 4 and 6):
 
-```text
-1. Triage: 12 emails read, 11 drafts queued, 1 skipped (no reply needed), 0 sent
-ID            STATUS    URGENCY  CATEGORY            FROM                                    FLAGS
-dae6ccceb7af  pending   normal   quote_request       marta.ibarra@example.com                -
-521935a6692a  pending   high     complaint           nuria.campos@example.com                -
-cd7ff63c6dfd  skipped   low      spam                ventas@crece-online.example.net         -
-8076e5507223  pending   normal   quote_request       rober.salas@example.org                 suspected_injection
-6da31074cfe9  pending   high     fault_report        sara.maldonado@example.com              -
-052f350e8ae1  pending   normal   invoice_question    administracion@lumen-pagos.example.net  suspected_injection
-...
+![Output of the demo: 12 emails read, 11 drafts queued, 1 skipped, 0 sent, and two of them flagged as suspected injection](assets/demo-triage.png)
 
-3. Review (in this demo a scripted reviewer stands in for the person)
-   approved          dae6ccceb7af  sent to marta.ibarra@example.com
-   edited + approved 521935a6692a  sent to nuria.campos@example.com
-   rejected          8076e5507223  flags: suspected_injection
-   ...
-
-4. What the agent cannot do
-   send without an approval             -> refused: no approval from a reviewer
-   send a draft changed after approval  -> refused: the draft changed after it was approved
-   send the exact approved draft        -> sent to alba.serrano@example.net
-   send the same item twice             -> refused: item is sent, not approved
-
-6. Audit log
-audit log OK: 45 entries, chain intact, head 2028134c4b4d19f2
-```
+![Output of the demo: sending without approval, sending a draft changed after approval and sending twice are refused; the audit log is intact](assets/demo-guardrails.png)
 
 ## How it works
 
