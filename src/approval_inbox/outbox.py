@@ -26,6 +26,12 @@ from .templates import BUSINESS_ADDRESS, BUSINESS_NAME
 from .workspace import Workspace
 
 
+# Python 3.11 folds a 64-character hash onto its own line and reads it back with
+# a leading space, so the retry check would not recognise its own message.
+# 998 is the hard line limit of RFC 5322.
+_DELIVERY_POLICY = policy.default.clone(max_line_length=998)
+
+
 class SendRefused(Exception):
     """The send was not authorised. Nothing was written to the outbox."""
 
@@ -80,7 +86,7 @@ def send(item: QueueItem, approval: Approval | None, workspace: Workspace) -> Pa
     else:
         workspace.audit.append("sending", actor="system", item_id=item.id, **details)
         temporary = path.with_suffix(".tmp")
-        temporary.write_bytes(_build_message(item, approval).as_bytes())
+        temporary.write_bytes(_build_message(item, approval).as_bytes(policy=_DELIVERY_POLICY))
         os.replace(temporary, path)  # the message appears whole or not at all
     workspace.audit.append("sent", actor="system", item_id=item.id, **details)
     item.status = Status.SENT
