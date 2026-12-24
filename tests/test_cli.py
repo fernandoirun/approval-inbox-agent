@@ -131,6 +131,25 @@ def test_untrusted_text_cannot_send_escape_sequences_to_the_reviewers_terminal()
     assert _printable("factura\x1b[2J\x07 pendiente\n") == "factura?[2J? pendiente\n"
 
 
+def test_no_command_prints_escape_sequences_from_an_encoded_subject(cli, tmp_path):
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    # The header is plain ASCII on the wire; decoding it yields ESC[2J (clear screen).
+    (inbox / "01.eml").write_text(
+        "From: Eva <eva@example.org>\nMessage-ID: <escape@example.org>\n"
+        "Subject: =?utf-8?q?Factura=1b=5b2J_pagada?=\n\nTengo una duda con la factura.\n",
+        encoding="utf-8",
+    )
+    printed = cli("triage", "--inbox", str(inbox))[1]
+    (item_id,) = pending_ids(cli.workspace(), flagged=False)
+    printed += cli("queue")[1]
+    printed += cli("review", "--approve", item_id, "--reviewer", "ana")[1]
+    code, outbox, _ = cli("outbox", "--show", item_id)
+
+    assert code == 0 and "Re: Factura?[2J pagada" in outbox
+    assert "\x1b" not in printed + outbox
+
+
 def test_triage_reports_a_malformed_email_and_processes_the_rest(cli, tmp_path):
     inbox = tmp_path / "inbox"
     inbox.mkdir()

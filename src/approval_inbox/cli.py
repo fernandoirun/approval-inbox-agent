@@ -163,7 +163,7 @@ def cmd_outbox(args: argparse.Namespace, workspace: Workspace) -> int:
     print(f"{len(paths)} messages in {workspace.outbox_dir}")
     for path in paths:
         message = BytesParser(policy=policy.default).parsebytes(path.read_bytes())
-        print(f"  {path.stem}  to {message['To']}  approved by {message['X-Approved-By']}  {message['Subject']}")
+        print(_printable(f"  {path.stem}  to {message['To']}  approved by {message['X-Approved-By']}  {message['Subject']}"))
         if args.show == path.stem:
             print(_printable(message.get_content()))
     return 0
