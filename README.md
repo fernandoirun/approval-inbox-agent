@@ -173,6 +173,8 @@ The SDK resolves the credentials itself (an `ant auth login` session also works)
 
 Written by [Fernando Irún](https://github.com/fernandoirun). It shows, in a small public form, the approach we take at [Legium](https://legium.studio), where we build automation for small businesses: the agent prepares the work, a person says yes. The code was written from scratch for this repository and contains no client code or data.
 
+The same idea as a whole service, with n8n, Postgres, backups and alerts: [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

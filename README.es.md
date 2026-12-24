@@ -173,6 +173,8 @@ Las credenciales las resuelve el propio SDK (también vale una sesión de `ant a
 
 Escrito por [Fernando Irún](https://github.com/fernandoirun). Enseña, en pequeño y en abierto, la forma de trabajar que seguimos en [Legium](https://legium.studio), donde hacemos automatización para pequeñas empresas: el agente prepara el trabajo y una persona dice que sí. El código está escrito desde cero para este repositorio y no contiene código ni datos de ningún cliente.
 
+La misma idea como servicio completo, con n8n, Postgres, copias y avisos: [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack/blob/main/README.es.md).
+
 ## Licencia
 
 MIT. Véase [LICENSE](LICENSE).
